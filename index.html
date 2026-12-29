@@ -8,7 +8,13 @@
 <style>
 :root{--gold:#d8b15c;--bg:#090909;--panel:#151515;--muted:#aaa}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}\n#top{scroll-margin-top:0}\n.poster{position:relative;width:100%;max-width:1209px;margin:0 auto;line-height:0;overflow:hidden;background:#050505}\n.poster>img{display:block;width:100%;height:auto}\n.hotspot{position:absolute;z-index:4;display:block;padding:0;margin:0;border:1px solid transparent;border-radius:8px;background:transparent;cursor:pointer;line-height:normal;-webkit-tap-highlight-color:transparent}\n.hotspot:focus-visible{outline:3px solid #ffe08a;background:#d8b15c33}\n.hotspot:active{background:#d8b15c44}
+html{scroll-behavior:smooth}
+#top{scroll-margin-top:0}
+.poster{position:relative;width:100%;max-width:1209px;margin:0 auto;line-height:0;overflow:hidden;background:#050505}
+.poster>img{display:block;width:100%;height:auto}
+.hotspot{position:absolute;z-index:4;display:block;padding:0;margin:0;border:1px solid transparent;border-radius:8px;background:transparent;cursor:pointer;line-height:normal;-webkit-tap-highlight-color:transparent}
+.hotspot:focus-visible{outline:3px solid #ffe08a;background:#d8b15c33}
+.hotspot:active{background:#d8b15c44}
 body{margin:0;background:var(--bg);color:#f5f0e5;font-family:Tahoma,Arial,sans-serif;line-height:1.9}
 header{position:sticky;top:0;background:#090909f2;border-bottom:1px solid #55421d;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;gap:14px;z-index:5}
 .brand{font-weight:bold;color:var(--gold);font-size:23px}
@@ -119,7 +125,8 @@ footer{text-align:center;color:#888;border-top:1px solid #333;padding:25px}
 <footer>© ۱۴۰۵ عرصه پادشاهان</footer>
 <script>
 const byId=id=>document.getElementById(id);
-function goTo(id){byId(id).scrollIntoView({behavior:'smooth',block:'start'})}\nfunction selectMode(mode){goTo('events');msg('مسابقات '+mode+' انتخاب شد.')}
+function goTo(id){byId(id).scrollIntoView({behavior:'smooth',block:'start'})}
+function selectMode(mode){goTo('events');msg('مسابقات '+mode+' انتخاب شد.')}
 function msg(t){byId('notice').textContent=t}
 function login(){
  const p=byId('phone').value.trim();
