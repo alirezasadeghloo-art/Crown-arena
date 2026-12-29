@@ -44,12 +44,12 @@ footer{text-align:center;color:#888;border-top:1px solid #333;padding:24px}
 </head>
 <body>
 <header><div class="nav"><a class="brand" href="#home">♛ عرصه پادشاهان</a><nav aria-label="ناوبری اصلی">
-<a href="#events">تورنومنت ها</a><a href="#account">حساب بازیکن</a><a href="#about">درباره ما</a><a href="#organizer">همکاری</a>
+<a href="#events">تورنومنت ها</a><a href="#account">حساب بازیکن</a><a href="#about">درباره ما</a><a href="#organizer">ارتباط با ما</a>
 </nav><button class="btn secondary" onclick="goTo('account')">ورود و ثبت‌نام</button></div></header>
 <div class="wrap">
 <section class="hero" id="home"><div class="hero-content">
 <h1>عرصه پادشاهان</h1><p>میدان رقابت بازیکنان پابجی موبایل؛ مسابقات تک‌نفره، دونفره و گروهی</p>
-<div class="actions"><button class="btn" onclick="goTo('events')">مشاهده مسابقات</button><button class="btn secondary" onclick="goTo('account')">ورود بازیکنان</button><button class="btn secondary" onclick="goTo('organizer')">درخواست همکاری</button></div>
+<div class="actions"><button class="btn" onclick="goTo('events')">مشاهده مسابقات</button><button class="btn secondary" onclick="goTo('account')">ورود بازیکنان</button><button class="btn secondary" onclick="goTo('organizer')">ارتباط با ما</button></div>
 </div></section>
 <main>
 <section id="events"><h2>مسابقات پیش‌رو</h2><div class="cards">
@@ -62,7 +62,7 @@ footer{text-align:center;color:#888;border-top:1px solid #333;padding:24px}
 <div class="card"><h3>پنل بازیکن</h3><p id="userInfo" class="muted">برای دیدن وضعیت، ابتدا وارد شوید.</p><button class="btn secondary" onclick="logout()">خروج از حساب</button></div>
 </div><p id="notice" role="status" aria-live="polite"></p></section>
 <section id="about"><h2>درباره عرصه پادشاهان</h2><p>محلی برای برگزاری رقابت‌های پابجی موبایل در قالب مسابقات تک‌نفره، دونفره و گروهی؛ با حالت‌های دید اول‌شخص و سوم‌شخص.</p><p class="muted">این نسخه پیش‌نمایش اولیه است. حساب امن، پایگاه داده مشترک، پرداخت و مدیریت واقعی مسابقات هنوز راه‌اندازی نشده است.</p></section>
-<section id="organizer" class="card"><h2>درخواست همکاری در برگزاری مسابقات</h2><input id="org" placeholder="نام و راه ارتباطی"><button class="btn" onclick="requestOrg()">ثبت درخواست آزمایشی</button></section>
+<section id="organizer" class="card"><h2>ارتباط با ما</h2><input id="org" placeholder="نام و پیام یا راه ارتباطی"><button class="btn" onclick="requestOrg()">ارسال پیام آزمایشی</button></section>
 </main></div>
 <footer>© ۱۴۰۵ عرصه پادشاهان</footer>
 <script>
