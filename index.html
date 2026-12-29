@@ -2,164 +2,77 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090909">
 <title>عرصه پادشاهان | مسابقات پابجی موبایل</title>
 <style>
-:root{--gold:#d8b15c;--bg:#090909;--panel:#151515;--muted:#aaa}
+:root{--gold:#d8b15c;--bg:#090909;--panel:#171717;--muted:#b9b9b9}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-#top{scroll-margin-top:0}
-.poster{position:relative;width:100%;max-width:1209px;margin:0 auto;line-height:0;overflow:hidden;background:#050505}
-.poster>img{display:block;width:100%;height:auto}
-.hotspot{position:absolute;z-index:4;display:block;padding:0;margin:0;border:1px solid transparent;border-radius:8px;background:transparent;cursor:pointer;line-height:normal;-webkit-tap-highlight-color:transparent}
-.hotspot:focus-visible{outline:3px solid #ffe08a;background:#d8b15c33}
-.hotspot:active{background:#d8b15c44}
-body{margin:0;background:var(--bg);color:#f5f0e5;font-family:Tahoma,Arial,sans-serif;line-height:1.9}
-header{position:sticky;top:0;background:#090909f2;border-bottom:1px solid #55421d;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;gap:14px;z-index:5}
-.brand{font-weight:bold;color:var(--gold);font-size:23px}
-nav{display:flex;flex-wrap:wrap;gap:8px}
-nav a{color:#eee;text-decoration:none;padding:5px 9px;font-size:14px}
-nav a:hover{color:var(--gold)}
-.hero{position:relative;text-align:center;padding:76px 18px 150px;background:linear-gradient(90deg,rgba(5,5,5,.78),rgba(5,5,5,.35),rgba(5,5,5,.78)),url('a_dramatic_cinematic_pubg_themed_website_homepage.png') center 38%/cover no-repeat;min-height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.crown{font-size:42px;color:var(--gold)}
-.eyebrow{color:var(--gold);font-size:14px}
-h1{font-size:clamp(34px,7vw,62px);color:var(--gold);margin:8px}
-.hero p{color:#fff;font-size:17px}
-.quick-actions{width:min(760px,calc(100% - 28px));margin:0;position:absolute;z-index:3;left:14px;right:14px;bottom:14px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.quick-action{background:linear-gradient(145deg,#211b10,#101010);border:1px solid #8a6a2c;border-radius:12px;color:#f5e5bd;padding:14px 6px;min-height:94px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font:inherit;cursor:pointer;box-shadow:0 8px 24px #0008;transition:transform .18s,border-color .18s}
-.quick-action:hover,.quick-action:focus-visible{transform:translateY(-4px);border-color:#f1ce7b;outline:2px solid #d8b15c;outline-offset:2px}
-.quick-action svg{width:27px;height:27px;stroke:#e5bd68;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.quick-action span{font-size:12px}
-@media(max-width:600px){.hero{padding:55px 14px 205px;min-height:600px}.quick-actions{grid-template-columns:repeat(2,minmax(0,1fr));bottom:14px}.quick-action{min-height:78px}}
-.btn{display:inline-block;background:var(--gold);color:#111;border:0;border-radius:7px;padding:12px 22px;font-weight:bold;cursor:pointer;margin:6px;font-size:14px}
-.outline{background:transparent;color:var(--gold);border:1px solid var(--gold)}
-main{max-width:1100px;margin:auto;padding:28px 18px}
-h2{color:var(--gold);border-right:3px solid var(--gold);padding-right:12px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
-.card{background:var(--panel);border:1px solid #3c321e;border-radius:12px;padding:18px}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{margin:0;background:var(--bg);color:#f5f0e5;font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+header{position:sticky;top:0;z-index:20;background:#090909f5;border-bottom:1px solid #55421d}
+.nav{max-width:1180px;margin:auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-size:21px;font-weight:bold;color:var(--gold);white-space:nowrap}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+a{color:inherit;text-decoration:none}
+nav a,.nav button{font:inherit;color:#eee;background:transparent;border:0;padding:7px 10px;cursor:pointer}
+nav a:hover,.nav button:hover{color:var(--gold)}
+.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
+.hero{position:relative;isolation:isolate;min-height:440px;margin:22px auto 0;border:1px solid #59451f;border-radius:16px;overflow:hidden;background:#080808 url('a_dramatic_cinematic_pubg_themed_website_homepage.png') center 34%/cover no-repeat;display:flex;align-items:flex-end}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(0,0,0,.94),rgba(0,0,0,.18) 85%)}
+.hero-content{width:100%;padding:28px;text-align:center}
+.hero h1{color:var(--gold);font-size:clamp(28px,5vw,48px);margin:0 0 8px}
+.hero p{margin:0 auto 18px;max-width:650px}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border:1px solid var(--gold);border-radius:8px;background:var(--gold);color:#111;font:inherit;font-weight:bold;cursor:pointer}
+.btn.secondary{background:#111;color:var(--gold)}
+.btn:active{transform:scale(.98)}
+main{padding:12px 0 40px}
+section{margin:32px 0;scroll-margin-top:88px}
+h2{font-size:24px;color:var(--gold);border-right:3px solid var(--gold);padding-right:12px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid #49391e;border-radius:12px;padding:20px;min-width:0}
+.card h3{margin:5px 0 8px}
 .tag{color:var(--gold);font-size:13px}
+.prize{font-size:18px;font-weight:bold;color:#f6d88e}
 .muted{color:var(--muted);font-size:13px}
-input{width:100%;padding:12px;margin:7px 0;background:#090909;color:white;border:1px solid #55421d;border-radius:6px;font:inherit}
-section{margin:34px 0;scroll-margin-top:90px}
-#notice{color:var(--gold);min-height:25px}
-footer{text-align:center;color:#888;border-top:1px solid #333;padding:25px}
-@media(max-width:600px){header{align-items:flex-start;flex-direction:column}nav a{margin:0;padding:4px 6px}.hero{padding-top:55px}}
+input{display:block;width:100%;padding:12px;margin:8px 0;background:#090909;color:#fff;border:1px solid #55421d;border-radius:7px;font:inherit}
+#notice{min-height:28px;color:var(--gold);margin-top:10px}
+footer{text-align:center;color:#888;border-top:1px solid #333;padding:24px}
+@media(max-width:720px){.nav{align-items:flex-start;flex-direction:column}.hero{min-height:430px}.hero-content{padding:22px 14px}.cards{grid-template-columns:1fr}.wrap{width:min(100% - 24px,560px)}nav{gap:2px}nav a{padding:5px 7px;font-size:13px}}
 </style>
 </head>
 <body>
-<div class="poster" id="top" aria-label="صفحه اصلی عرصه پادشاهان">
-<img src="a_dramatic_cinematic_pubg_themed_website_homepage.png" alt="عرصه پادشاهان؛ مسابقات پابجی موبایل">
-<button class="hotspot" style="left:1%;top:0%;width:17%;height:9%" onclick="goTo('top')" aria-label="صفحه اصلی"></button>
-<button class="hotspot" style="left:20%;top:0%;width:10%;height:6%" onclick="goTo('about')" aria-label="پشتیبانی"></button>
-<button class="hotspot" style="left:31%;top:0%;width:11%;height:6%" onclick="goTo('organizer')" aria-label="مدیریت و همکاری"></button>
-<button class="hotspot" style="left:43%;top:0%;width:10%;height:6%" onclick="goTo('account')" aria-label="بازیکنان"></button>
-<button class="hotspot" style="left:55%;top:0%;width:12%;height:6%" onclick="goTo('events')" aria-label="مسابقات"></button>
-<button class="hotspot" style="left:68%;top:0%;width:12%;height:6%" onclick="goTo('top')" aria-label="صفحه اصلی"></button>
-<button class="hotspot" style="left:83%;top:0%;width:16%;height:6%" onclick="goTo('account')" aria-label="ورود و ثبت‌نام"></button>
-<button class="hotspot" style="left:14%;top:34%;width:23%;height:6%" onclick="goTo('events')" aria-label="مشاهده مسابقات"></button>
-<button class="hotspot" style="left:11%;top:45%;width:18%;height:7%" onclick="selectMode('گروهی')" aria-label="مسابقات تیمی"></button>
-<button class="hotspot" style="left:31%;top:45%;width:18%;height:7%" onclick="selectMode('دونفره')" aria-label="مسابقات دونفره"></button>
-<button class="hotspot" style="left:51%;top:45%;width:18%;height:7%" onclick="selectMode('تک‌نفره')" aria-label="مسابقات تک‌نفره"></button>
-<button class="hotspot" style="left:71%;top:45%;width:18%;height:7%" onclick="selectMode('ویژه')" aria-label="مسابقات ویژه"></button>
-<button class="hotspot" style="left:2%;top:59%;width:31%;height:21%" onclick="joinEvent('مسابقات هفتگی')" aria-label="ثبت‌نام مسابقات هفتگی"></button>
-<button class="hotspot" style="left:35%;top:59%;width:30%;height:21%" onclick="joinEvent('جام پادشاهان')" aria-label="ثبت‌نام جام پادشاهان"></button>
-<button class="hotspot" style="left:67%;top:59%;width:31%;height:21%" onclick="joinEvent('مسابقات تشریفاتی')" aria-label="ثبت‌نام مسابقات تشریفاتی"></button>
-</div>
+<header><div class="nav"><a class="brand" href="#home">♛ عرصه پادشاهان</a><nav aria-label="ناوبری اصلی">
+<a href="#events">مسابقات</a><a href="#account">حساب بازیکن</a><a href="#about">درباره ما</a><a href="#organizer">همکاری</a>
+</nav><button class="btn secondary" onclick="goTo('account')">ورود و ثبت‌نام</button></div></header>
+<div class="wrap">
+<section class="hero" id="home"><div class="hero-content">
+<h1>عرصه پادشاهان</h1><p>میدان رقابت بازیکنان پابجی موبایل؛ مسابقات تک‌نفره، دونفره و گروهی</p>
+<div class="actions"><button class="btn" onclick="goTo('events')">مشاهده مسابقات</button><button class="btn secondary" onclick="goTo('account')">ورود بازیکنان</button><button class="btn secondary" onclick="goTo('organizer')">درخواست همکاری</button></div>
+</div></section>
 <main>
-<section id="events">
-<h2>مسابقات پیش‌رو</h2>
-<div class="cards">
-<article class="card">
-<span class="tag">ثبت‌نام آزمایشی</span>
-<h3>مسابقات هفتگی</h3>
-<p>گروهی • نقشه ارانگل • دید سوم‌شخص</p>
-<p><strong>جایزه: ۵۰٬۰۰۰٬۰۰۰ تومان</strong></p>
-<button class="btn" onclick="joinEvent('مسابقات هفتگی')">ثبت‌نام در مسابقه</button>
-</article>
-<article class="card">
-<span class="tag">ثبت‌نام آزمایشی</span>
-<h3>جام پادشاهان</h3>
-<p>گروهی • رقابت ویژه • دید سوم‌شخص</p>
-<p><strong>جایزه: ۱۰۰٬۰۰۰٬۰۰۰ تومان</strong></p>
-<button class="btn" onclick="joinEvent('جام پادشاهان')">ثبت‌نام در مسابقه</button>
-</article>
-<article class="card">
-<span class="tag">ثبت‌نام آزمایشی</span>
-<h3>مسابقات تشریفاتی</h3>
-<p>گروهی • رقابت حرفه‌ای • دید سوم‌شخص</p>
-<p><strong>جایزه: ۷۵٬۰۰۰٬۰۰۰ تومان</strong></p>
-<button class="btn" onclick="joinEvent('مسابقات تشریفاتی')">ثبت‌نام در مسابقه</button>
-</article>
-</div>
-</section>
-<section id="account">
-<h2>حساب بازیکن</h2>
-<div class="cards">
-<div class="card">
-<h3>ورود یا ساخت حساب آزمایشی</h3>
-<input id="phone" inputmode="tel" placeholder="شماره تلفن همراه">
-<input id="nick" placeholder="نام شما در بازی">
-<button class="btn" onclick="login()">ورود یا ثبت‌نام</button>
-<p class="muted">در این نسخه، پیامک تأیید ارسال نمی‌شود و ورود فقط آزمایشی است.</p>
-</div>
-<div class="card">
-<h3>پنل بازیکن</h3>
-<p id="userInfo" class="muted">برای دیدن وضعیت، ابتدا وارد شوید.</p>
-<button class="btn outline" onclick="logout()">خروج از حساب</button>
-</div>
-</div>
-<p id="notice"></p>
-</section>
-<section id="about">
-<h2>درباره عرصه پادشاهان</h2>
-<p>محلی برای برگزاری رقابت‌های پابجی موبایل در قالب مسابقات تک‌نفره، دونفره و گروهی؛ با حالت‌های دید اول‌شخص و سوم‌شخص.</p>
-<p class="muted">این نسخه پیش‌نمایش اولیه است. ساخت حساب امن، ذخیره اطلاعات روی پایگاه داده، پرداخت و مدیریت واقعی مسابقات هنوز راه‌اندازی نشده است.</p>
-</section>
-<section class="card" id="organizer">
-<h2>درخواست همکاری در برگزاری مسابقات</h2>
-<input id="org" placeholder="نام و راه ارتباطی">
-<button class="btn" onclick="requestOrg()">ارسال درخواست آزمایشی</button>
-</section>
-</main>
+<section id="events"><h2>مسابقات پیش‌رو</h2><div class="cards">
+<article class="card"><span class="tag">ثبت‌نام آزمایشی</span><h3>مسابقات هفتگی</h3><p>گروهی • ارانگل • دید سوم‌شخص</p><p class="prize">جایزه: ۵۰٬۰۰۰٬۰۰۰ تومان</p><button class="btn" onclick="joinEvent('مسابقات هفتگی')">ثبت‌نام در مسابقه</button></article>
+<article class="card"><span class="tag">ثبت‌نام آزمایشی</span><h3>جام پادشاهان</h3><p>گروهی • رقابت ویژه • دید سوم‌شخص</p><p class="prize">جایزه: ۱۰۰٬۰۰۰٬۰۰۰ تومان</p><button class="btn" onclick="joinEvent('جام پادشاهان')">ثبت‌نام در مسابقه</button></article>
+<article class="card"><span class="tag">ثبت‌نام آزمایشی</span><h3>مسابقات تشریفاتی</h3><p>گروهی • رقابت حرفه‌ای • دید سوم‌شخص</p><p class="prize">جایزه: ۷۵٬۰۰۰٬۰۰۰ تومان</p><button class="btn" onclick="joinEvent('مسابقات تشریفاتی')">ثبت‌نام در مسابقه</button></article>
+</div></section>
+<section id="account"><h2>حساب بازیکن</h2><div class="cards">
+<div class="card"><h3>ورود یا ساخت حساب آزمایشی</h3><input id="phone" inputmode="tel" placeholder="شماره تلفن همراه"><input id="nick" placeholder="نام شما در بازی"><button class="btn" onclick="login()">ورود یا ثبت‌نام</button><p class="muted">در این نسخه پیامک تأیید ارسال نمی‌شود و حساب فقط روی همین دستگاه ذخیره می‌شود.</p></div>
+<div class="card"><h3>پنل بازیکن</h3><p id="userInfo" class="muted">برای دیدن وضعیت، ابتدا وارد شوید.</p><button class="btn secondary" onclick="logout()">خروج از حساب</button></div>
+</div><p id="notice" role="status" aria-live="polite"></p></section>
+<section id="about"><h2>درباره عرصه پادشاهان</h2><p>محلی برای برگزاری رقابت‌های پابجی موبایل در قالب مسابقات تک‌نفره، دونفره و گروهی؛ با حالت‌های دید اول‌شخص و سوم‌شخص.</p><p class="muted">این نسخه پیش‌نمایش اولیه است. حساب امن، پایگاه داده مشترک، پرداخت و مدیریت واقعی مسابقات هنوز راه‌اندازی نشده است.</p></section>
+<section id="organizer" class="card"><h2>درخواست همکاری در برگزاری مسابقات</h2><input id="org" placeholder="نام و راه ارتباطی"><button class="btn" onclick="requestOrg()">ثبت درخواست آزمایشی</button></section>
+</main></div>
 <footer>© ۱۴۰۵ عرصه پادشاهان</footer>
 <script>
 const byId=id=>document.getElementById(id);
-function goTo(id){byId(id).scrollIntoView({behavior:'smooth',block:'start'})}
-function selectMode(mode){goTo('events');msg('مسابقات '+mode+' انتخاب شد.')}
-function msg(t){byId('notice').textContent=t}
-function login(){
- const p=byId('phone').value.trim();
- if(p.length<8){msg('لطفاً شماره تلفن معتبر وارد کنید.');return}
- const u={phone:p,nick:byId('nick').value.trim()||'بازیکن'};
- localStorage.setItem('ca_user',JSON.stringify(u));
- byId('userInfo').textContent='خوش آمدی '+u.nick+' • '+u.phone;
- msg('ورود آزمایشی انجام شد.')
-}
-function logout(){
- localStorage.removeItem('ca_user');
- byId('userInfo').textContent='برای دیدن وضعیت، ابتدا وارد شوید.';
- msg('از حساب خارج شدید.')
-}
-function joinEvent(eventName='جام افتتاحیه عرصه پادشاهان'){
- const saved=localStorage.getItem('ca_user');
- if(!saved){msg('ابتدا وارد حساب شوید.');byId('account').scrollIntoView();return}
- const entries=JSON.parse(localStorage.getItem('ca_joins')||'[]');
- entries.push({event:eventName,user:JSON.parse(saved).phone});
- localStorage.setItem('ca_joins',JSON.stringify(entries));
- msg('درخواست شما به‌صورت آزمایشی در همین دستگاه ذخیره شد.')
-}
-function requestOrg(){
- const value=byId('org').value.trim();
- if(!value){msg('لطفاً نام و راه ارتباطی را وارد کنید.');return}
- localStorage.setItem('ca_org',value);
- msg('درخواست آزمایشی در همین دستگاه ذخیره شد.')
-}
-const oldUser=localStorage.getItem('ca_user');
-if(oldUser){
- const u=JSON.parse(oldUser);
- byId('userInfo').textContent='خوش آمدی '+u.nick+' • '+u.phone;
-}
+function goTo(id){const el=byId(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+function msg(t){byId('notice').textContent=t;}
+function login(){const p=byId('phone').value.trim();if(p.length<8){msg('لطفاً شماره تلفن معتبر وارد کنید.');return;}const u={phone:p,nick:byId('nick').value.trim()||'بازیکن'};localStorage.setItem('ca_user',JSON.stringify(u));byId('userInfo').textContent='خوش آمدی '+u.nick+' • '+u.phone;msg('ورود آزمایشی انجام شد.');}
+function logout(){localStorage.removeItem('ca_user');byId('userInfo').textContent='برای دیدن وضعیت، ابتدا وارد شوید.';msg('از حساب خارج شدید.');}
+function joinEvent(name){const saved=localStorage.getItem('ca_user');if(!saved){msg('ابتدا وارد حساب بازیکن شوید.');goTo('account');return;}const entries=JSON.parse(localStorage.getItem('ca_joins')||'[]');entries.push({event:name,user:JSON.parse(saved).phone});localStorage.setItem('ca_joins',JSON.stringify(entries));msg('درخواست ثبت‌نام آزمایشی شما برای «'+name+'» در همین دستگاه ذخیره شد.');}
+function requestOrg(){const value=byId('org').value.trim();if(!value){msg('لطفاً نام و راه ارتباطی را وارد کنید.');return;}localStorage.setItem('ca_org',value);msg('درخواست آزمایشی در همین دستگاه ذخیره شد.');}
+try{const old=JSON.parse(localStorage.getItem('ca_user')||'null');if(old)byId('userInfo').textContent='خوش آمدی '+old.nick+' • '+old.phone;}catch(e){localStorage.removeItem('ca_user');}
 </script>
-</body>
-</html>
+</body></html>
