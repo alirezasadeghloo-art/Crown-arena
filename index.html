@@ -32,6 +32,7 @@ section{margin:32px 0;scroll-margin-top:88px}
 h2{font-size:24px;color:var(--gold);border-right:3px solid var(--gold);padding-right:12px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .card{background:var(--panel);border:1px solid #49391e;border-radius:12px;padding:20px;min-width:0}
+.tournament-choice{display:block;transition:border-color .2s,transform .2s}.tournament-choice:hover{border-color:var(--gold);transform:translateY(-2px)}.choice-link{display:inline-block;color:var(--gold);font-weight:bold;margin-top:8px}
 .card h3{margin:5px 0 8px}
 .tag{color:var(--gold);font-size:13px}
 .prize{font-size:18px;font-weight:bold;color:#f6d88e}
@@ -49,7 +50,12 @@ footer{text-align:center;color:#888;border-top:1px solid #333;padding:24px}
 <div class="wrap">
 <section class="hero" id="home"><div class="hero-content">
 <h1>عرصه پادشاهان</h1><p>میدان رقابت بازیکنان پابجی موبایل؛ مسابقات تک‌نفره، دونفره و گروهی</p>
-<div class="actions"><button class="btn" onclick="goTo('events')">مشاهده مسابقات</button><button class="btn secondary" onclick="goTo('account')">ورود بازیکنان</button><button class="btn secondary" onclick="goTo('organizer')">ارتباط با ما</button></div>
+
+</div></section>
+<section id="tournament-types" aria-label="دسته‌بندی تورنومنت‌ها">
+<div class="cards">
+<a class="card tournament-choice" href="#events"><span class="tag">رقابت با ورودی</span><h3>تورنومنت با جایزهٔ نقدی</h3><p class="muted">شرکت در رقابت‌های دارای جایزهٔ نقدی</p><span class="choice-link">مشاهده تورنومنت‌ها ←</span></a>
+<a class="card tournament-choice" href="#free-events"><span class="tag">بدون هزینهٔ ورودی</span><h3>تورنومنت رایگان با جایزهٔ نقدی</h3><p class="muted">شرکت رایگان و رقابت برای دریافت جایزهٔ نقدی</p><span class="choice-link">مشاهده تورنومنت‌های رایگان ←</span></a>
 </div></section>
 <main>
 <section id="events"><h2>مسابقات پیش‌رو</h2><div class="cards">
