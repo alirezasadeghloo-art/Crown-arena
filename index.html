@@ -40,7 +40,13 @@ h2{font-size:24px;color:var(--gold);border-right:3px solid var(--gold);padding-r
 input{display:block;width:100%;padding:12px;margin:8px 0;background:#090909;color:#fff;border:1px solid #55421d;border-radius:7px;font:inherit}
 #notice{min-height:28px;color:var(--gold);margin-top:10px}
 footer{text-align:center;color:#888;border-top:1px solid #333;padding:24px}
-@media(max-width:720px){.nav{align-items:flex-start;flex-direction:column}.hero{min-height:430px}.hero-content{padding:22px 14px}.cards{grid-template-columns:1fr}.wrap{width:min(100% - 24px,560px)}nav{gap:2px}nav a{padding:5px 7px;font-size:13px}}
+@media(max-width:720px){.nav{align-items:flex-start;flex-direction:column}.hero{min-height:430px}.hero-content{padding:22px 14px}.cards{grid-template-columns:1fr}.wrap{width:min(100% - 24px,560px)}nav{gap:2px}nav a{padding:5px 7px;font-size:13px}
+#tournament-types .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#tournament-types .card{padding:10px 7px;border-radius:9px}
+#tournament-types .tag{font-size:10px}
+#tournament-types .card h3{font-size:12px;line-height:1.7}
+#tournament-types .muted,#tournament-types .choice-link{font-size:10px;line-height:1.7}
+}
 </style>
 </head>
 <body>
@@ -50,12 +56,12 @@ footer{text-align:center;color:#888;border-top:1px solid #333;padding:24px}
 <div class="wrap">
 <section class="hero" id="home"><div class="hero-content">
 <h1>DOMINEX</h1><p>میدان رقابت بازیکنان ایرانی پابجی موبایل</p>
-
 </div></section>
 <section id="tournament-types" aria-label="دسته‌بندی تورنومنت‌ها">
 <div class="cards">
 <a class="card tournament-choice" href="#events"><span class="tag">رقابت با ورودی</span><h3>تورنومنت با جایزهٔ نقدی</h3><p class="muted">شرکت در رقابت‌های دارای جایزهٔ نقدی</p><span class="choice-link">مشاهده تورنومنت‌ها ←</span></a>
-<a class="card tournament-choice" href="#free-events"><span class="tag">بدون هزینهٔ ورودی</span><h3>تورنومنت رایگان با جایزهٔ نقدی</h3><p class="muted">شرکت رایگان و رقابت برای دریافت جایزهٔ نقدی</p><span class="choice-link">مشاهده تورنومنت‌های رایگان ←</span></a>
+<a class="card tournament-choice" href="#free-events"><span class="tag">بدون هزینهٔ ورودی</span><h3>تورنومنت رایگان</h3><p class="muted">شرکت رایگان و رقابت برای دریافت جایزهٔ نقدی</p><span class="choice-link">مشاهده تورنومنت‌های رایگان ←</span></a>
+<a class="card tournament-choice" href="#players"><span class="tag">جامعه بازیکنان</span><h3>لیست پلیرهای ایرانی</h3><p class="muted">مشاهده فهرست بازیکنان ایرانی پابجی موبایل</p><span class="choice-link">مشاهده لیست پلیرها ←</span></a>
 </div></section>
 <main>
 <section id="events"><h2>مسابقات پیش‌رو</h2><div class="cards">
@@ -64,11 +70,12 @@ footer{text-align:center;color:#888;border-top:1px solid #333;padding:24px}
 <article class="card"><span class="tag">ثبت‌نام آزمایشی</span><h3>مسابقات تشریفاتی</h3><p>گروهی • رقابت حرفه‌ای • دید سوم‌شخص</p><p class="prize">جایزه: ۷۵٬۰۰۰٬۰۰۰ تومان</p><button class="btn" onclick="joinEvent('مسابقات تشریفاتی')">ثبت‌نام در مسابقه</button></article>
 </div></section>
 <section id="free-events"><h2>تورنومنت‌های رایگان با جایزهٔ نقدی</h2><div class="card"><p>جزئیات و زمان‌بندی تورنومنت‌های رایگان به‌زودی اعلام می‌شود.</p></div></section>
+<section id="players"><h2>لیست پلیرهای ایرانی</h2><div class="card"><p>فهرست بازیکنان ایرانی پابجی موبایل در این بخش نمایش داده خواهد شد.</p><p class="muted">امکان ثبت‌نام و نمایش پروفایل بازیکنان پس از راه‌اندازی حساب‌های کاربری فعال می‌شود.</p></div></section>
 <section id="account"><h2>حساب بازیکن</h2><div class="cards">
 <div class="card"><h3>ورود یا ساخت حساب آزمایشی</h3><input id="phone" inputmode="tel" placeholder="شماره تلفن همراه"><input id="nick" placeholder="نام شما در بازی"><button class="btn" onclick="login()">ورود یا ثبت‌نام</button><p class="muted">در این نسخه پیامک تأیید ارسال نمی‌شود و حساب فقط روی همین دستگاه ذخیره می‌شود.</p></div>
 <div class="card"><h3>پنل بازیکن</h3><p id="userInfo" class="muted">برای دیدن وضعیت، ابتدا وارد شوید.</p><button class="btn secondary" onclick="logout()">خروج از حساب</button></div>
 </div><p id="notice" role="status" aria-live="polite"></p></section>
-<section id="about"><h2>درباره عرصه پادشاهان</h2><p>محلی برای برگزاری رقابت‌های پابجی موبایل در قالب مسابقات تک‌نفره، دونفره و گروهی؛ با حالت‌های دید اول‌شخص و سوم‌شخص.</p><p class="muted">این نسخه پیش‌نمایش اولیه است. حساب امن، پایگاه داده مشترک، پرداخت و مدیریت واقعی مسابقات هنوز راه‌اندازی نشده است.</p></section>
+<section id="about"><h2>درباره DOMINEX</h2><p>محلی برای برگزاری رقابت‌های پابجی موبایل در قالب مسابقات تک‌نفره، دونفره و گروهی؛ با حالت‌های دید اول‌شخص و سوم‌شخص.</p><p class="muted">این نسخه پیش‌نمایش اولیه است. حساب امن، پایگاه داده مشترک، پرداخت و مدیریت واقعی مسابقات هنوز راه‌اندازی نشده است.</p></section>
 <section id="organizer" class="card"><h2>ارتباط با ما</h2><input id="org" placeholder="نام و پیام یا راه ارتباطی"><button class="btn" onclick="requestOrg()">ارسال پیام آزمایشی</button></section>
 </main></div>
 <footer>© ۱۴۰۵ DOMINEX</footer>
