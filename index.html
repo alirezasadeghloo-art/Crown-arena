@@ -1,12 +1,145 @@
 <!doctype html>
-<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090909"><title>CROWN ARENA | تورنمنت پابجی موبایل</title>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>عرصه پادشاهان | مسابقات پابجی موبایل</title>
 <style>
-:root{--gold:#d7ad52;--bg:#090909;--panel:#151515}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f0e5;font-family:Tahoma,Arial,sans-serif;line-height:1.8}header{position:sticky;top:0;background:#090909ed;border-bottom:1px solid #55421d;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;z-index:2}.brand{font-weight:bold;color:var(--gold);font-size:22px;letter-spacing:2px}nav a{color:#eee;text-decoration:none;margin:0 10px;font-size:14px}.hero{text-align:center;padding:75px 18px 55px;background:radial-gradient(ellipse at top,#463516 0,#17130c 35%,#090909 72%)}h1{font-size:clamp(34px,7vw,62px);color:var(--gold);margin:8px}.hero p{color:#ddd}.btn{background:var(--gold);color:#111;border:0;border-radius:7px;padding:12px 22px;font-weight:bold;cursor:pointer;margin:6px}.outline{background:transparent;color:var(--gold);border:1px solid var(--gold)}main{max-width:1100px;margin:auto;padding:28px 18px}h2{color:var(--gold);border-right:3px solid var(--gold);padding-right:12px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}.card{background:var(--panel);border:1px solid #3c321e;border-radius:12px;padding:18px}.tag{color:var(--gold);font-size:12px}.muted{color:#aaa;font-size:13px}input{width:100%;padding:12px;margin:7px 0;background:#090909;color:white;border:1px solid #55421d;border-radius:6px}section{margin:34px 0}footer{text-align:center;color:#888;border-top:1px solid #333;padding:25px}#notice{color:var(--gold);min-height:25px}</style></head>
-<body><header><div class="brand">♛ CROWN ARENA</div><nav><a href="#events">تورنمنت‌ها</a><a href="#about">درباره ما</a><a href="#account">ورود / ثبت‌نام</a></nav></header>
-<div class="hero"><div class="tag">PUBG MOBILE • ESPORTS</div><h1>عرصه پادشاهان</h1><p>رقابت کن، قهرمان شو، جایزه ببر.</p><button class="btn" onclick="document.querySelector('#events').scrollIntoView()">مشاهده تورنمنت‌ها</button><button class="btn outline" onclick="document.querySelector('#account').scrollIntoView()">ورود بازیکنان</button></div>
-<main><section id="events"><h2>تورنمنت‌های پیش‌رو</h2><div class="cards"><article class="card"><span class="tag">ثبت‌نام آزمایشی</span><h3>جام افتتاحیه CROWN</h3><p>Squad • Erangel • TPP</p><p>جایزه: اعلام به‌زودی</p><button class="btn" onclick="joinEvent()">ثبت‌نام</button></article><article class="card"><span class="tag">به‌زودی</span><h3>رقابت Duo</h3><p>Duo • TPP / FPP</p></article><article class="card"><span class="tag">به‌زودی</span><h3>نبرد Solo</h3><p>Solo • TPP / FPP</p></article></div></section>
-<section id="account"><h2>حساب کاربری</h2><div class="cards"><div class="card"><h3>ورود / ثبت‌نام آزمایشی</h3><input id="phone" placeholder="شماره موبایل"><input id="nick" placeholder="نام داخل بازی"><button class="btn" onclick="login()">ورود / ثبت‌نام</button><p class="muted">احراز هویت پیامکی در این نسخه فعال نیست.</p></div><div class="card"><h3>پنل بازیکن</h3><p id="userInfo" class="muted">برای مشاهده وضعیت وارد شوید.</p><button class="btn outline" onclick="logout()">خروج</button></div></div><p id="notice"></p></section>
-<section id="about"><h2>درباره CROWN ARENA</h2><p>پلتفرمی برای رقابت‌های PUBG Mobile در قالب Solo، Duo و Squad و حالت‌های TPP و FPP.</p><p class="muted">این نسخه پیش‌نمایش رابط کاربری است. ورود امن، پایگاه داده مشترک، پرداخت و مدیریت واقعی مسابقات هنوز راه‌اندازی نشده‌اند.</p></section>
-<section class="card"><h2>درخواست برگزارکنندگی</h2><input id="org" placeholder="نام و راه ارتباطی"><button class="btn" onclick="requestOrg()">ثبت درخواست آزمایشی</button></section></main><footer>© 2026 CROWN ARENA</footer>
+:root{--gold:#d8b15c;--bg:#090909;--panel:#151515;--muted:#aaa}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:#f5f0e5;font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+header{position:sticky;top:0;background:#090909f2;border-bottom:1px solid #55421d;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;gap:14px;z-index:5}
+.brand{font-weight:bold;color:var(--gold);font-size:23px}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{color:#eee;text-decoration:none;padding:5px 9px;font-size:14px}
+nav a:hover{color:var(--gold)}
+.hero{text-align:center;padding:76px 18px 62px;background:radial-gradient(ellipse at top,#59431c 0,#21190d 38%,#090909 76%)}
+.crown{font-size:42px;color:var(--gold)}
+.eyebrow{color:var(--gold);font-size:14px}
+h1{font-size:clamp(34px,7vw,62px);color:var(--gold);margin:8px}
+.hero p{color:#ddd;font-size:17px}
+.btn{display:inline-block;background:var(--gold);color:#111;border:0;border-radius:7px;padding:12px 22px;font-weight:bold;cursor:pointer;margin:6px;font-size:14px}
+.outline{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+main{max-width:1100px;margin:auto;padding:28px 18px}
+h2{color:var(--gold);border-right:3px solid var(--gold);padding-right:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
+.card{background:var(--panel);border:1px solid #3c321e;border-radius:12px;padding:18px}
+.tag{color:var(--gold);font-size:13px}
+.muted{color:var(--muted);font-size:13px}
+input{width:100%;padding:12px;margin:7px 0;background:#090909;color:white;border:1px solid #55421d;border-radius:6px;font:inherit}
+section{margin:34px 0;scroll-margin-top:90px}
+#notice{color:var(--gold);min-height:25px}
+footer{text-align:center;color:#888;border-top:1px solid #333;padding:25px}
+@media(max-width:600px){header{align-items:flex-start;flex-direction:column}nav a{margin:0;padding:4px 6px}.hero{padding-top:55px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">♛ عرصه پادشاهان</div>
+<nav aria-label="بخش‌های سایت">
+<a href="#events">مسابقات</a>
+<a href="#about">درباره ما</a>
+<a href="#account">ورود و ثبت‌نام</a>
+</nav>
+</header>
+<div class="hero">
+<div class="crown">♛</div>
+<div class="eyebrow">بزرگ‌ترین میدان رقابت بازیکنان پابجی موبایل</div>
+<h1>عرصه پادشاهان</h1>
+<p>رقابت کن، قهرمان شو و جایزه ببر.</p>
+<button class="btn" onclick="document.querySelector('#events').scrollIntoView()">دیدن مسابقات</button>
+<button class="btn outline" onclick="document.querySelector('#account').scrollIntoView()">ورود بازیکنان</button>
+</div>
+<main>
+<section id="events">
+<h2>مسابقات پیش‌رو</h2>
+<div class="cards">
+<article class="card">
+<span class="tag">پیش‌ثبت‌نام آزمایشی</span>
+<h3>جام افتتاحیه عرصه پادشاهان</h3>
+<p>گروهی • نقشه ارانگل • دید سوم‌شخص</p>
+<p>جایزه: به‌زودی اعلام می‌شود</p>
+<button class="btn" onclick="joinEvent()">درخواست شرکت</button>
+</article>
+<article class="card">
+<span class="tag">به‌زودی</span>
+<h3>رقابت دونفره</h3>
+<p>دونفره • دید سوم‌شخص یا اول‌شخص</p>
+</article>
+<article class="card">
+<span class="tag">به‌زودی</span>
+<h3>نبرد تک‌نفره</h3>
+<p>تک‌نفره • دید سوم‌شخص یا اول‌شخص</p>
+</article>
+</div>
+</section>
+<section id="account">
+<h2>حساب بازیکن</h2>
+<div class="cards">
+<div class="card">
+<h3>ورود یا ساخت حساب آزمایشی</h3>
+<input id="phone" inputmode="tel" placeholder="شماره تلفن همراه">
+<input id="nick" placeholder="نام شما در بازی">
+<button class="btn" onclick="login()">ورود یا ثبت‌نام</button>
+<p class="muted">در این نسخه، پیامک تأیید ارسال نمی‌شود و ورود فقط آزمایشی است.</p>
+</div>
+<div class="card">
+<h3>پنل بازیکن</h3>
+<p id="userInfo" class="muted">برای دیدن وضعیت، ابتدا وارد شوید.</p>
+<button class="btn outline" onclick="logout()">خروج از حساب</button>
+</div>
+</div>
+<p id="notice"></p>
+</section>
+<section id="about">
+<h2>درباره عرصه پادشاهان</h2>
+<p>محلی برای برگزاری رقابت‌های پابجی موبایل در قالب مسابقات تک‌نفره، دونفره و گروهی؛ با حالت‌های دید اول‌شخص و سوم‌شخص.</p>
+<p class="muted">این نسخه پیش‌نمایش اولیه است. ساخت حساب امن، ذخیره اطلاعات روی پایگاه داده، پرداخت و مدیریت واقعی مسابقات هنوز راه‌اندازی نشده است.</p>
+</section>
+<section class="card">
+<h2>درخواست همکاری در برگزاری مسابقات</h2>
+<input id="org" placeholder="نام و راه ارتباطی">
+<button class="btn" onclick="requestOrg()">ارسال درخواست آزمایشی</button>
+</section>
+</main>
+<footer>© ۱۴۰۵ عرصه پادشاهان</footer>
 <script>
-const $=id=>document.getElementById(id);function msg(t){$('notice').textContent=t}function login(){let p=$('phone').value.trim();if(p.length<8){msg('شماره موبایل معتبر وارد کنید.');return}let u={phone:p,nick:$('nick').value.trim()||'بازیکن'};localStorage.setItem('ca_user',JSON.stringify(u));$('userInfo').textContent='خوش آمدی '+u.nick+' • '+u.phone;msg('ورود آزمایشی انجام شد.')}function logout(){localStorage.removeItem('ca_user');$('userInfo').textContent='برای مشاهده وضعیت وارد شوید.';msg('خارج شدید.')}function joinEvent(){let u=localStorage.getItem('ca_user');if(!u){msg('ابتدا وارد حساب شوید.');$('account').scrollIntoView();return}let a=JSON.parse(localStorage.getItem('ca_joins')||'[]');a.push({event:'جام افتتاحیه CROWN',user:JSON.parse(u).phone});localStorage.setItem('ca_joins',JSON.stringify(a));msg('درخواست ثبت‌نام آزمایشی ذخیره شد.')}function requestOrg(){let v=$('org').value.trim();if(!v){msg('اطلاعات تماس را وارد کنید.');return}localStorage.setItem('ca_org',v);msg('درخواست آزمایشی ذخیره شد.')}let old=localStorage.getItem('ca_user');if(old){let u=JSON.parse(old);$('userInfo').textContent='خوش آمدی '+u.nick+' • '+u.phone}</script></body></html>
+const byId=id=>document.getElementById(id);
+function msg(t){byId('notice').textContent=t}
+function login(){
+ const p=byId('phone').value.trim();
+ if(p.length<8){msg('لطفاً شماره تلفن معتبر وارد کنید.');return}
+ const u={phone:p,nick:byId('nick').value.trim()||'بازیکن'};
+ localStorage.setItem('ca_user',JSON.stringify(u));
+ byId('userInfo').textContent='خوش آمدی '+u.nick+' • '+u.phone;
+ msg('ورود آزمایشی انجام شد.')
+}
+function logout(){
+ localStorage.removeItem('ca_user');
+ byId('userInfo').textContent='برای دیدن وضعیت، ابتدا وارد شوید.';
+ msg('از حساب خارج شدید.')
+}
+function joinEvent(){
+ const saved=localStorage.getItem('ca_user');
+ if(!saved){msg('ابتدا وارد حساب شوید.');byId('account').scrollIntoView();return}
+ const entries=JSON.parse(localStorage.getItem('ca_joins')||'[]');
+ entries.push({event:'جام افتتاحیه عرصه پادشاهان',user:JSON.parse(saved).phone});
+ localStorage.setItem('ca_joins',JSON.stringify(entries));
+ msg('درخواست شما به‌صورت آزمایشی در همین دستگاه ذخیره شد.')
+}
+function requestOrg(){
+ const value=byId('org').value.trim();
+ if(!value){msg('لطفاً نام و راه ارتباطی را وارد کنید.');return}
+ localStorage.setItem('ca_org',value);
+ msg('درخواست آزمایشی در همین دستگاه ذخیره شد.')
+}
+const oldUser=localStorage.getItem('ca_user');
+if(oldUser){
+ const u=JSON.parse(oldUser);
+ byId('userInfo').textContent='خوش آمدی '+u.nick+' • '+u.phone;
+}
+</script>
+</body>
+</html>
