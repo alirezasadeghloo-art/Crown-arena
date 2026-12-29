@@ -15,17 +15,17 @@ header{position:sticky;top:0;background:#090909f2;border-bottom:1px solid #55421
 nav{display:flex;flex-wrap:wrap;gap:8px}
 nav a{color:#eee;text-decoration:none;padding:5px 9px;font-size:14px}
 nav a:hover{color:var(--gold)}
-.hero{text-align:center;padding:76px 18px 62px;background:linear-gradient(90deg,rgba(5,5,5,.78),rgba(5,5,5,.35),rgba(5,5,5,.78)),url('a_dramatic_cinematic_pubg_themed_website_homepage.png') center 38%/cover no-repeat;min-height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hero{position:relative;text-align:center;padding:76px 18px 150px;background:linear-gradient(90deg,rgba(5,5,5,.78),rgba(5,5,5,.35),rgba(5,5,5,.78)),url('a_dramatic_cinematic_pubg_themed_website_homepage.png') center 38%/cover no-repeat;min-height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .crown{font-size:42px;color:var(--gold)}
 .eyebrow{color:var(--gold);font-size:14px}
 h1{font-size:clamp(34px,7vw,62px);color:var(--gold);margin:8px}
 .hero p{color:#fff;font-size:17px}
-.quick-actions{max-width:760px;margin:-34px auto 20px;position:relative;z-index:2;padding:0 14px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.quick-actions{width:min(760px,calc(100% - 28px));margin:0;position:absolute;z-index:3;left:14px;right:14px;bottom:14px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .quick-action{background:linear-gradient(145deg,#211b10,#101010);border:1px solid #8a6a2c;border-radius:12px;color:#f5e5bd;padding:14px 6px;min-height:94px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font:inherit;cursor:pointer;box-shadow:0 8px 24px #0008;transition:transform .18s,border-color .18s}
 .quick-action:hover,.quick-action:focus-visible{transform:translateY(-4px);border-color:#f1ce7b;outline:2px solid #d8b15c;outline-offset:2px}
 .quick-action svg{width:27px;height:27px;stroke:#e5bd68;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .quick-action span{font-size:12px}
-@media(max-width:480px){.quick-actions{grid-template-columns:repeat(2,1fr);margin:-22px auto 18px}.quick-action{min-height:78px}}
+@media(max-width:600px){.hero{padding:55px 14px 205px;min-height:600px}.quick-actions{grid-template-columns:repeat(2,minmax(0,1fr));bottom:14px}.quick-action{min-height:78px}}
 .btn{display:inline-block;background:var(--gold);color:#111;border:0;border-radius:7px;padding:12px 22px;font-weight:bold;cursor:pointer;margin:6px;font-size:14px}
 .outline{background:transparent;color:var(--gold);border:1px solid var(--gold)}
 main{max-width:1100px;margin:auto;padding:28px 18px}
@@ -57,7 +57,6 @@ footer{text-align:center;color:#888;border-top:1px solid #333;padding:25px}
 <p>رقابت کن، قهرمان شو و جایزه ببر.</p>
 <button class="btn" onclick="document.querySelector('#events').scrollIntoView()">دیدن مسابقات</button>
 <button class="btn outline" onclick="document.querySelector('#account').scrollIntoView()">ورود بازیکنان</button>
-</div>
 <nav class="quick-actions" aria-label="دسترسی سریع">
 <button class="quick-action" type="button" onclick="goTo('events')" aria-label="رفتن به مسابقات">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v4a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5v2a4 4 0 0 0 4 4M16 6h3v2a4 4 0 0 1-4 4M12 12v5m-4 3h8m-7-3h6"/></svg><span>مسابقات</span>
@@ -72,6 +71,7 @@ footer{text-align:center;color:#888;border-top:1px solid #333;padding:25px}
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v12H3zM7 8V5h10v3M3 12h18m-11 0v3h4v-3"/></svg><span>همکاری</span>
 </button>
 </nav>
+</div>
 <main>
 <section id="events">
 <h2>مسابقات پیش‌رو</h2>
