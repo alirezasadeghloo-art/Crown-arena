@@ -37,11 +37,11 @@ h2{font-size:24px;color:var(--gold);border-right:3px solid var(--gold);padding-r
 .tag{color:var(--gold);font-size:13px}
 .prize{font-size:18px;font-weight:bold;color:#f6d88e}
 .muted{color:var(--muted);font-size:13px}
-input{display:block;width:100%;padding:12px;margin:8px 0;background:#090909;color:#fff;border:1px solid #55421d;border-radius:7px;font:inherit}
+input{display:block;width:100%;padding:12px;margin:8px 0;background:#090909;color:#fff;border:1px solid #55421d;border-radius:7px;font:inherit}label{display:block;color:#e5cf9c;font-size:14px;margin-top:12px}.account-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.account-grid .card{align-self:start}.account-grid .btn{width:100%;margin-top:10px}
 #notice{min-height:28px;color:var(--gold);margin-top:10px}
 footer{text-align:center;color:#888;border-top:1px solid #333;padding:24px}
 @media(max-width:900px){#tournament-types .cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:720px){.nav{align-items:center;flex-direction:row;padding:6px 12px}.brand{font-size:17px}.nav .btn{min-height:34px;padding:5px 10px;font-size:12px}.hero{min-height:430px;margin:22px auto 0}.hero-content{padding:22px 14px}.cards{grid-template-columns:1fr}.wrap{width:min(100% - 16px,560px)}nav{gap:2px}nav a{padding:5px 7px;font-size:13px}
+@media(max-width:720px){.account-grid{grid-template-columns:1fr}.nav{align-items:center;flex-direction:row;padding:6px 12px}.brand{font-size:17px}.nav .btn{min-height:34px;padding:5px 10px;font-size:12px}.hero{min-height:430px;margin:22px auto 0}.hero-content{padding:22px 14px}.cards{grid-template-columns:1fr}.wrap{width:min(100% - 16px,560px)}nav{gap:2px}nav a{padding:5px 7px;font-size:13px}
 #tournament-types{margin:8px 0 14px}
 #tournament-types .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 #tournament-types .card{padding:5px 3px;border-radius:7px;min-height:62px;gap:3px}
@@ -78,9 +78,18 @@ footer{text-align:center;color:#888;border-top:1px solid #333;padding:24px}
 </div></section>
 <section id="free-events"><h2>تورنومنت‌های رایگان با جایزهٔ نقدی</h2><div class="card"><p>جزئیات و زمان‌بندی تورنومنت‌های رایگان به‌زودی اعلام می‌شود.</p></div></section>
 <section id="players"><h2>لیست پلیرهای ایرانی</h2><div class="card"><p>فهرست بازیکنان ایرانی پابجی موبایل در این بخش نمایش داده خواهد شد.</p><p class="muted">امکان ثبت‌نام و نمایش پروفایل بازیکنان پس از راه‌اندازی حساب‌های کاربری فعال می‌شود.</p></div></section>
-<section id="account"><h2>حساب بازیکن</h2><div class="cards">
-<div class="card"><h3>ورود یا ساخت حساب آزمایشی</h3><input id="phone" inputmode="tel" placeholder="شماره تلفن همراه"><input id="nick" placeholder="نام شما در بازی"><button class="btn" onclick="login()">ورود یا ثبت‌نام</button><p class="muted">در این نسخه پیامک تأیید ارسال نمی‌شود و حساب فقط روی همین دستگاه ذخیره می‌شود.</p></div>
-<div class="card"><h3>پنل بازیکن</h3><p id="userInfo" class="muted">برای دیدن وضعیت، ابتدا وارد شوید.</p><button class="btn secondary" onclick="logout()">خروج از حساب</button></div>
+<section id="account"><h2>ثبت‌نام بازیکن</h2>
+<p class="muted">برای ساخت پروفایل بازیکن در DOMINEX، اطلاعات زیر را وارد کنید.</p>
+<div class="cards account-grid">
+<div class="card"><h3>ساخت حساب بازیکن</h3>
+<label for="fullName">نام و نام خانوادگی</label><input id="fullName" autocomplete="name" placeholder="نام واقعی شما">
+<label for="nick">نام بازیکن در پابجی (Nickname)</label><input id="nick" autocomplete="nickname" placeholder="نام داخل بازی">
+<label for="pubgId">شناسه بازیکن (PUBG ID)</label><input id="pubgId" inputmode="numeric" placeholder="شناسه عددی اکانت پابجی">
+<label for="phone">شماره تلفن همراه</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xxxxxxxxx">
+<button class="btn" onclick="registerPlayer()">ثبت‌نام و ساخت پروفایل</button>
+<p class="muted">در حال حاضر این فرم نسخه نمایشی است؛ اطلاعات فقط در همین مرورگر ذخیره می‌شود. تأیید پیامکی و حساب کاربری آنلاین پس از اتصال سرور فعال خواهد شد.</p>
+</div>
+<div class="card"><h3>پروفایل بازیکن</h3><p id="userInfo" class="muted">هنوز پروفایلی ثبت نشده است.</p><button class="btn secondary" onclick="logout()">خروج از حساب</button></div>
 </div><p id="notice" role="status" aria-live="polite"></p></section>
 <section id="about"><h2>درباره DOMINEX</h2><p>محلی برای برگزاری رقابت‌های پابجی موبایل در قالب مسابقات تک‌نفره، دونفره و گروهی؛ و ایجاد انسجام میان بازیکنان ایرانی پابجی موبایل برای آماده‌سازی و رقابت با بازیکنان بین‌المللی.</p></section>
 <section id="organizer" class="card"><h2>ارتباط با ما</h2><input id="org" placeholder="نام و پیام یا راه ارتباطی"><button class="btn" onclick="requestOrg()">ارسال پیام آزمایشی</button></section>
@@ -90,10 +99,11 @@ footer{text-align:center;color:#888;border-top:1px solid #333;padding:24px}
 const byId=id=>document.getElementById(id);
 function goTo(id){const el=byId(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
 function msg(t){byId('notice').textContent=t;}
-function login(){const p=byId('phone').value.trim();if(p.length<8){msg('لطفاً شماره تلفن معتبر وارد کنید.');return;}const u={phone:p,nick:byId('nick').value.trim()||'بازیکن'};localStorage.setItem('ca_user',JSON.stringify(u));byId('userInfo').textContent='خوش آمدی '+u.nick+' • '+u.phone;msg('ورود آزمایشی انجام شد.');}
-function logout(){localStorage.removeItem('ca_user');byId('userInfo').textContent='برای دیدن وضعیت، ابتدا وارد شوید.';msg('از حساب خارج شدید.');}
+function registerPlayer(){const fullName=byId('fullName').value.trim();const nick=byId('nick').value.trim();const pubgId=byId('pubgId').value.trim();const phone=byId('phone').value.trim();if(!fullName||!nick||!pubgId||!phone){msg('لطفاً همه فیلدها را کامل کنید.');return;}if(!/^[0-9+\\-() ]{8,16}$/.test(phone)){msg('شماره تلفن واردشده معتبر نیست.');return;}if(!/^[0-9]{6,20}$/.test(pubgId)){msg('شناسه پابجی باید فقط شامل ۶ تا ۲۰ رقم باشد.');return;}const u={fullName,nick,pubgId,phone,createdAt:new Date().toISOString()};localStorage.setItem('ca_user',JSON.stringify(u));renderProfile(u);msg('پروفایل نمایشی شما در همین مرورگر ذخیره شد.');}
+function renderProfile(u){byId('userInfo').textContent='بازیکن: '+u.nick+' | نام: '+u.fullName+' | PUBG ID: '+u.pubgId+' | تلفن: '+u.phone;}
+function logout(){localStorage.removeItem('ca_user');byId('userInfo').textContent='هنوز پروفایلی ثبت نشده است.';msg('از حساب خارج شدید.');}
 function joinEvent(name){const saved=localStorage.getItem('ca_user');if(!saved){msg('ابتدا وارد حساب بازیکن شوید.');goTo('account');return;}const entries=JSON.parse(localStorage.getItem('ca_joins')||'[]');entries.push({event:name,user:JSON.parse(saved).phone});localStorage.setItem('ca_joins',JSON.stringify(entries));msg('درخواست ثبت‌نام آزمایشی شما برای «'+name+'» در همین دستگاه ذخیره شد.');}
 function requestOrg(){const value=byId('org').value.trim();if(!value){msg('لطفاً نام و راه ارتباطی را وارد کنید.');return;}localStorage.setItem('ca_org',value);msg('درخواست آزمایشی در همین دستگاه ذخیره شد.');}
-try{const old=JSON.parse(localStorage.getItem('ca_user')||'null');if(old)byId('userInfo').textContent='خوش آمدی '+old.nick+' • '+old.phone;}catch(e){localStorage.removeItem('ca_user');}
+try{const old=JSON.parse(localStorage.getItem('ca_user')||'null');if(old)renderProfile(old);}catch(e){localStorage.removeItem('ca_user');}
 </script>
 </body></html>
