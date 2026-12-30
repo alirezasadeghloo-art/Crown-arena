@@ -78,32 +78,44 @@ footer{text-align:center;color:#888;border-top:1px solid #333;padding:24px}
 </div></section>
 <section id="free-events"><h2>تورنومنت‌های رایگان با جایزهٔ نقدی</h2><div class="card"><p>جزئیات و زمان‌بندی تورنومنت‌های رایگان به‌زودی اعلام می‌شود.</p></div></section>
 <section id="players"><h2>لیست پلیرهای ایرانی</h2><div class="card"><p>فهرست بازیکنان ایرانی پابجی موبایل در این بخش نمایش داده خواهد شد.</p><p class="muted">امکان ثبت‌نام و نمایش پروفایل بازیکنان پس از راه‌اندازی حساب‌های کاربری فعال می‌شود.</p></div></section>
-<section id="account"><h2>ثبت‌نام بازیکن</h2>
-<p class="muted">برای ساخت پروفایل بازیکن در DOMINEX، اطلاعات زیر را وارد کنید.</p>
+<section id="account"><h2>ثبت‌نام و ورود بازیکن</h2>
+<p class="muted">با شماره موبایل وارد شوید و پروفایل پابجی خود را در DOMINEX بسازید.</p>
 <div class="cards account-grid">
-<div class="card"><h3>ساخت حساب بازیکن</h3>
+<div class="card"><h3>اطلاعات پروفایل</h3>
 <label for="fullName">نام و نام خانوادگی</label><input id="fullName" autocomplete="name" placeholder="نام واقعی شما">
 <label for="nick">نام بازیکن در پابجی (Nickname)</label><input id="nick" autocomplete="nickname" placeholder="نام داخل بازی">
 <label for="pubgId">شناسه بازیکن (PUBG ID)</label><input id="pubgId" inputmode="numeric" placeholder="شناسه عددی اکانت پابجی">
-<label for="phone">شماره تلفن همراه</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xxxxxxxxx">
-<button class="btn" onclick="registerPlayer()">ثبت‌نام و ساخت پروفایل</button>
-<p class="muted">در حال حاضر این فرم نسخه نمایشی است؛ اطلاعات فقط در همین مرورگر ذخیره می‌شود. تأیید پیامکی و حساب کاربری آنلاین پس از اتصال سرور فعال خواهد شد.</p>
+<label for="phone">شماره تلفن همراه</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xxxxxxxxx یا +989xxxxxxxxx">
+<button class="btn" id="sendOtpBtn" onclick="sendPlayerOtp()">ارسال کد تأیید</button>
+<label for="otpCode">کد پیامکی ۶ رقمی</label><input id="otpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="کد دریافتی">
+<button class="btn secondary" id="verifyOtpBtn" onclick="verifyPlayerOtp()">تأیید کد و ثبت پروفایل</button>
+<p class="muted">ثبت‌نام آنلاین پس از تنظیم اتصال Supabase و سرویس ارسال پیامک فعال می‌شود.</p>
 </div>
-<div class="card"><h3>پروفایل بازیکن</h3><p id="userInfo" class="muted">هنوز پروفایلی ثبت نشده است.</p><button class="btn secondary" onclick="logout()">خروج از حساب</button></div>
+<div class="card"><h3>پروفایل بازیکن</h3><p id="userInfo" class="muted">برای مشاهده پروفایل وارد شوید.</p><button class="btn secondary" onclick="logout()">خروج از حساب</button></div>
 </div><p id="notice" role="status" aria-live="polite"></p></section>
 <section id="about"><h2>درباره DOMINEX</h2><p>محلی برای برگزاری رقابت‌های پابجی موبایل در قالب مسابقات تک‌نفره، دونفره و گروهی؛ و ایجاد انسجام میان بازیکنان ایرانی پابجی موبایل برای آماده‌سازی و رقابت با بازیکنان بین‌المللی.</p></section>
 <section id="organizer" class="card"><h2>ارتباط با ما</h2><input id="org" placeholder="نام و پیام یا راه ارتباطی"><button class="btn" onclick="requestOrg()">ارسال پیام آزمایشی</button></section>
 </main></div>
 <footer>© ۱۴۰۵ DOMINEX</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const byId=id=>document.getElementById(id);
 function goTo(id){const el=byId(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
 function msg(t){byId('notice').textContent=t;}
-function registerPlayer(){const fullName=byId('fullName').value.trim();const nick=byId('nick').value.trim();const pubgId=byId('pubgId').value.trim();const phone=byId('phone').value.trim();if(!fullName||!nick||!pubgId||!phone){msg('لطفاً همه فیلدها را کامل کنید.');return;}if(!/^[0-9+\\-() ]{8,16}$/.test(phone)){msg('شماره تلفن واردشده معتبر نیست.');return;}if(!/^[0-9]{6,20}$/.test(pubgId)){msg('شناسه پابجی باید فقط شامل ۶ تا ۲۰ رقم باشد.');return;}const u={fullName,nick,pubgId,phone,createdAt:new Date().toISOString()};localStorage.setItem('ca_user',JSON.stringify(u));renderProfile(u);msg('پروفایل نمایشی شما در همین مرورگر ذخیره شد.');}
-function renderProfile(u){byId('userInfo').textContent='بازیکن: '+u.nick+' | نام: '+u.fullName+' | PUBG ID: '+u.pubgId+' | تلفن: '+u.phone;}
-function logout(){localStorage.removeItem('ca_user');byId('userInfo').textContent='هنوز پروفایلی ثبت نشده است.';msg('از حساب خارج شدید.');}
-function joinEvent(name){const saved=localStorage.getItem('ca_user');if(!saved){msg('ابتدا وارد حساب بازیکن شوید.');goTo('account');return;}const entries=JSON.parse(localStorage.getItem('ca_joins')||'[]');entries.push({event:name,user:JSON.parse(saved).phone});localStorage.setItem('ca_joins',JSON.stringify(entries));msg('درخواست ثبت‌نام آزمایشی شما برای «'+name+'» در همین دستگاه ذخیره شد.');}
+const SUPABASE_URL='YOUR_SUPABASE_PROJECT_URL';
+const SUPABASE_ANON_KEY='YOUR_SUPABASE_PUBLISHABLE_KEY';
+const supabaseReady=SUPABASE_URL.startsWith('https://')&&!SUPABASE_URL.includes('YOUR_')&&!SUPABASE_ANON_KEY.includes('YOUR_')&&window.supabase;
+const supabaseClient=supabaseReady?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+function normalizePhone(value){let p=value.replace(/[\\s()-]/g,'');if(/^09\\d{9}$/.test(p))return '+98'+p.slice(1);if(/^9\\d{9}$/.test(p))return '+98'+p;if(/^\\+98\\d{10}$/.test(p))return p;return null;}
+function validatePlayerForm(){const fullName=byId('fullName').value.trim(),nick=byId('nick').value.trim(),pubgId=byId('pubgId').value.trim(),phone=normalizePhone(byId('phone').value.trim());if(!fullName||!nick||!pubgId||!phone){msg('نام، نام بازیکن، شناسه پابجی و شماره موبایل معتبر را وارد کنید.');return null;}if(!/^[0-9]{6,20}$/.test(pubgId)){msg('شناسه پابجی باید فقط شامل ۶ تا ۲۰ رقم باشد.');return null;}return {fullName,nick,pubgId,phone};}
+async function sendPlayerOtp(){if(!supabaseClient){msg('اتصال Supabase هنوز پیکربندی نشده است. ابتدا آدرس پروژه و کلید عمومی باید تنظیم شوند.');return;}const form=validatePlayerForm();if(!form)return;byId('sendOtpBtn').disabled=true;const {error}=await supabaseClient.auth.signInWithOtp({phone:form.phone,options:{data:{full_name:form.fullName,nickname:form.nick,pubg_id:form.pubgId}}});byId('sendOtpBtn').disabled=false;if(error){msg('ارسال کد انجام نشد: '+error.message);return;}byId('phone').value=form.phone;msg('کد تأیید برای شماره شما درخواست شد. کد را وارد کنید.');}
+async function verifyPlayerOtp(){if(!supabaseClient){msg('اتصال Supabase هنوز پیکربندی نشده است.');return;}const form=validatePlayerForm();if(!form)return;const token=byId('otpCode').value.trim();if(!/^\\d{6}$/.test(token)){msg('کد تأیید باید ۶ رقم باشد.');return;}byId('verifyOtpBtn').disabled=true;const {data,error}=await supabaseClient.auth.verifyOtp({phone:form.phone,token,type:'sms'});if(error){byId('verifyOtpBtn').disabled=false;msg('تأیید کد ناموفق بود: '+error.message);return;}const user=data.user;if(!user){byId('verifyOtpBtn').disabled=false;msg('ورود تأیید شد اما اطلاعات حساب دریافت نشد.');return;}const {error:saveError}=await supabaseClient.from('player_profiles').upsert({id:user.id,full_name:form.fullName,nickname:form.nick,pubg_id:form.pubgId},{onConflict:'id'});byId('verifyOtpBtn').disabled=false;if(saveError){msg('حساب ساخته شد، اما ذخیره پروفایل انجام نشد: '+saveError.message);return;}renderProfile({fullName:form.fullName,nick:form.nick,pubgId:form.pubgId,phone:form.phone});msg('حساب شما با موفقیت تأیید و پروفایل در پایگاه داده ذخیره شد.');}
+function renderProfile(u){byId('userInfo').textContent='بازیکن: '+(u.nick||u.nickname)+' | نام: '+(u.fullName||u.full_name)+' | PUBG ID: '+u.pubgId;}
+async function loadPlayerProfile(){if(!supabaseClient)return;const {data:{user}}=await supabaseClient.auth.getUser();if(!user)return;const {data,error}=await supabaseClient.from('player_profiles').select('full_name,nickname,pubg_id').eq('id',user.id).maybeSingle();if(!error&&data)renderProfile({fullName:data.full_name,nick:data.nickname,pubgId:data.pubg_id});}
+async function logout(){if(supabaseClient){const {error}=await supabaseClient.auth.signOut();if(error){msg('خروج ناموفق بود: '+error.message);return;}}byId('userInfo').textContent='برای مشاهده پروفایل وارد شوید.';msg('از حساب خارج شدید.');}
+function joinEvent(name){msg('برای ثبت‌نام در مسابقه ابتدا حساب بازیکن خود را فعال کنید.');goTo('account');}
 function requestOrg(){const value=byId('org').value.trim();if(!value){msg('لطفاً نام و راه ارتباطی را وارد کنید.');return;}localStorage.setItem('ca_org',value);msg('درخواست آزمایشی در همین دستگاه ذخیره شد.');}
-try{const old=JSON.parse(localStorage.getItem('ca_user')||'null');if(old)renderProfile(old);}catch(e){localStorage.removeItem('ca_user');}
+if(supabaseClient){supabaseClient.auth.onAuthStateChange(()=>{loadPlayerProfile();});loadPlayerProfile();}
+else{msg('برای فعال‌سازی ثبت‌نام آنلاین، اتصال Supabase باید پیکربندی شود.');}
 </script>
 </body></html>
